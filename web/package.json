@@ -1,0 +1,11 @@
+{
+  "name": "fugare-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency native ES module web panel for fugare-center",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

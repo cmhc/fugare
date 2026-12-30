@@ -1,0 +1,420 @@
+{
+  "pageActions": {
+    "vocabulary": [
+      "navigate",
+      "set_filter",
+      "open_event",
+      "prefill_ban",
+      "open_rule_editor",
+      "prefill_rule",
+      "prefill_llm"
+    ],
+    "limits": {
+      "maxPerReply": 5,
+      "maxArgumentsBytes": 16384,
+      "maxQueryKeys": 16,
+      "maxKeyBytes": 64,
+      "maxValueBytes": 512,
+      "maxIDBytes": 128,
+      "maxReasonBytes": 500
+    },
+    "filterWhitelists": {
+      "decisions": [
+        "server_id",
+        "scope",
+        "status",
+        "ip"
+      ],
+      "events": [
+        "server_id",
+        "kind",
+        "ip"
+      ],
+      "audit": [
+        "actor",
+        "action"
+      ]
+    },
+    "filterFieldLabels": {
+      "server_id": "服务器",
+      "scope": "作用域",
+      "status": "状态",
+      "ip": "来源 IP",
+      "kind": "事件类型",
+      "actor": "操作者",
+      "action": "操作"
+    },
+    "filterCases": [
+      {
+        "pageKey": "decisions",
+        "fields": {
+          "server_id": "srv-1",
+          "scope": "local",
+          "status": "active",
+          "ip": "203.0.113.7"
+        },
+        "valid": true
+      },
+      {
+        "pageKey": "decisions",
+        "fields": {
+          "actor": "admin"
+        },
+        "valid": false
+      },
+      {
+        "pageKey": "events",
+        "fields": {
+          "server_id": "srv-1",
+          "kind": "rule_match",
+          "ip": "203.0.113.7"
+        },
+        "valid": true
+      },
+      {
+        "pageKey": "events",
+        "fields": {
+          "status": "active"
+        },
+        "valid": false
+      },
+      {
+        "pageKey": "audit",
+        "fields": {
+          "actor": "admin",
+          "action": "login"
+        },
+        "valid": true
+      },
+      {
+        "pageKey": "audit",
+        "fields": {
+          "ip": "203.0.113.7"
+        },
+        "valid": false
+      }
+    ]
+  },
+  "logSources": {
+    "managedPrefixes": [
+      "/var/log/",
+      "/www/wwwlogs/",
+      "/var/lib/docker/containers/"
+    ],
+    "limits": {
+      "maxSources": 64,
+      "maxExcludes": 64,
+      "maxPathBytes": 1024
+    },
+    "globPatternCases": [
+      {
+        "value": "/var/log/a.log",
+        "isGlob": false
+      },
+      {
+        "value": "/var/log/*.log",
+        "isGlob": true
+      },
+      {
+        "value": "/var/log/a?.log",
+        "isGlob": true
+      },
+      {
+        "value": "/var/log/[ab].log",
+        "isGlob": true
+      }
+    ],
+    "globCases": [
+      {
+        "pattern": "/var/log/*.log",
+        "name": "/var/log/a.log",
+        "matches": true
+      },
+      {
+        "pattern": "/var/log/*.log",
+        "name": "/var/log/sub/a.log",
+        "matches": false
+      },
+      {
+        "pattern": "/var/log/*.log",
+        "name": "/var/log/a.txt",
+        "matches": false
+      },
+      {
+        "pattern": "/var/log/a?.log",
+        "name": "/var/log/ab.log",
+        "matches": true
+      },
+      {
+        "pattern": "/var/log/a?.log",
+        "name": "/var/log/a/log",
+        "matches": false
+      },
+      {
+        "pattern": "/var/log/[ab].log",
+        "name": "/var/log/a.log",
+        "matches": true
+      },
+      {
+        "pattern": "/var/log/[ab].log",
+        "name": "/var/log/c.log",
+        "matches": false
+      }
+    ],
+    "excludeCases": [
+      {
+        "path": "/var/log/a.log",
+        "patterns": [],
+        "excluded": false
+      },
+      {
+        "path": "/var/log/a.log",
+        "patterns": [
+          "/var/log/a.log"
+        ],
+        "excluded": true
+      },
+      {
+        "path": "/var/log//./a.log",
+        "patterns": [
+          "/var/log/a.log"
+        ],
+        "excluded": true
+      },
+      {
+        "path": "/var/log/a.log",
+        "patterns": [
+          "/var/log/*.log"
+        ],
+        "excluded": true
+      },
+      {
+        "path": "/var/log/a.txt",
+        "patterns": [
+          "/var/log/*.log"
+        ],
+        "excluded": false
+      },
+      {
+        "path": "/var/log/a.log",
+        "patterns": [
+          "["
+        ],
+        "excluded": false
+      },
+      {
+        "path": "/var/log/a.log",
+        "patterns": [
+          "[",
+          "/var/log/a.log"
+        ],
+        "excluded": true
+      },
+      {
+        "path": "/var/log/sub/b.log",
+        "patterns": [
+          "/var/log/sub/*"
+        ],
+        "excluded": true
+      },
+      {
+        "path": "/var/log/sub/b.log",
+        "patterns": [
+          "  /var/log/sub/*  "
+        ],
+        "excluded": true
+      }
+    ],
+    "basePathCases": [
+      {
+        "path": "/var/log/nginx/access.log",
+        "valid": true
+      },
+      {
+        "path": "/var/log/nginx/*.log",
+        "valid": true
+      },
+      {
+        "path": "/var/log/nginx/[ab]?.log",
+        "valid": true
+      },
+      {
+        "path": "relative/app.log",
+        "valid": true
+      },
+      {
+        "path": "/opt/a b.log",
+        "valid": true
+      },
+      {
+        "path": "",
+        "valid": false
+      },
+      {
+        "path": "   ",
+        "valid": false
+      },
+      {
+        "path": "/var/log/a\nb.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log/[",
+        "valid": false
+      },
+      {
+        "path": "/var/log/[a-",
+        "valid": false
+      }
+    ],
+    "managedPathCases": [
+      {
+        "path": "/var/log/nginx/access.log",
+        "valid": true
+      },
+      {
+        "path": "/www/wwwlogs/example.com.log",
+        "valid": true
+      },
+      {
+        "path": "/var/lib/docker/containers/abc/abc-json.log",
+        "valid": true
+      },
+      {
+        "path": "/var/log/nginx/*.log",
+        "valid": true
+      },
+      {
+        "path": "/var/log/nginx/[ab].log",
+        "valid": true
+      },
+      {
+        "path": "/opt/a.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log2/a.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log",
+        "valid": false
+      },
+      {
+        "path": "relative/a.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log/../etc/passwd",
+        "valid": false
+      },
+      {
+        "path": "/var/log/./a.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log//a.log",
+        "valid": false
+      },
+      {
+        "path": "/var/log/nginx/",
+        "valid": false
+      },
+      {
+        "path": "/var/log*",
+        "valid": false
+      },
+      {
+        "path": "/var/log/[",
+        "valid": false
+      },
+      {
+        "path": "/var/log/a\nb.log",
+        "valid": false
+      }
+    ]
+  },
+  "auditActions": {
+    "labels": {
+      "rule.create": "创建规则",
+      "rule.update": "更新规则",
+      "rule.enable": "启用规则",
+      "rule.disable": "停用规则",
+      "ban.create": "手动封禁",
+      "unban": "解封决策",
+      "rule_match.ban": "规则命中封禁",
+      "rule_match.rejected_whitelist": "规则命中被白名单拒绝",
+      "rule_match.expired": "规则命中决策已过期",
+      "decision.report": "Agent 上报决策状态",
+      "decision.removed": "决策已移除",
+      "decision.expired": "决策已过期",
+      "decision.rejected": "决策上报被拒绝",
+      "enrollment_token.create": "创建注册 Token",
+      "enrollment_token.revoke": "吊销注册 Token",
+      "settings.update": "更新设置",
+      "update.apply": "确认更新 center",
+      "agent.update": "升级 Agent",
+      "log_sources.update": "更新日志源",
+      "auth.password_change": "修改管理员密码",
+      "auth.password_reset": "重置管理员密码",
+      "ai_draft.approve": "批准 AI 草案",
+      "ai_draft.reject": "拒绝 AI 草案",
+      "login": "登录",
+      "logout": "退出登录"
+    }
+  },
+  "apiErrors": {
+    "statuses": {
+      "UNAUTHENTICATED": "StatusUnauthorized",
+      "CSRF_INVALID": "StatusForbidden",
+      "CAPTCHA_INVALID": "StatusBadRequest",
+      "CURRENT_PASSWORD_INVALID": "StatusBadRequest",
+      "FORBIDDEN": "StatusForbidden",
+      "VALIDATION_ERROR": "StatusBadRequest",
+      "NOT_FOUND": "StatusNotFound",
+      "CONFLICT": "StatusConflict",
+      "WHITELIST_PROTECTED": "StatusUnprocessableEntity",
+      "LLM_NOT_CONFIGURED": "StatusServiceUnavailable",
+      "LLM_ERROR": "StatusBadGateway",
+      "AGENT_OFFLINE": "StatusConflict",
+      "ENROLL_TOKEN_INVALID": "StatusUnauthorized",
+      "ENROLL_TOKEN_EXPIRED": "StatusGone",
+      "ENROLL_TOKEN_USED": "StatusConflict",
+      "AGENT_AUTH_FAILED": "StatusUnauthorized",
+      "DOWNLOAD_NOT_BUILT": "StatusNotFound",
+      "UPDATE_NOT_AVAILABLE": "StatusConflict",
+      "UPDATE_IN_PROGRESS": "StatusConflict",
+      "UPDATE_FAILED": "StatusInternalServerError",
+      "LOG_SOURCES_UNSUPPORTED": "StatusConflict",
+      "INTERNAL": "StatusInternalServerError",
+      "SQLITE_BUSY": "StatusServiceUnavailable",
+      "METHOD_NOT_ALLOWED": "StatusMethodNotAllowed"
+    },
+    "messages": {
+      "UNAUTHENTICATED": "未登录或会话已过期，请重新登录",
+      "CSRF_INVALID": "CSRF 校验失败，请刷新页面后重试",
+      "CAPTCHA_INVALID": "验证码错误或已过期，请点击“换一张”后重试",
+      "CURRENT_PASSWORD_INVALID": "当前密码不正确",
+      "FORBIDDEN": "没有权限执行该操作",
+      "VALIDATION_ERROR": "请求参数无效",
+      "NOT_FOUND": "请求的资源不存在",
+      "CONFLICT": "操作冲突，请刷新后重试",
+      "WHITELIST_PROTECTED": "该 IP 受白名单保护，无法封禁",
+      "LLM_NOT_CONFIGURED": "尚未配置 LLM，AI 助手不可用；其他功能不受影响",
+      "LLM_ERROR": "LLM 服务调用失败，请检查配置或稍后重试",
+      "AGENT_OFFLINE": "目标服务器当前离线，无法执行该操作",
+      "ENROLL_TOKEN_INVALID": "注册 token 无效",
+      "ENROLL_TOKEN_EXPIRED": "注册 token 已过期",
+      "ENROLL_TOKEN_USED": "注册 token 已被使用",
+      "AGENT_AUTH_FAILED": "Agent 鉴权失败",
+      "DOWNLOAD_NOT_BUILT": "该下载资源尚未构建",
+      "UPDATE_NOT_AVAILABLE": "当前没有可用更新（可能已是最新版本或未配置更新源）",
+      "UPDATE_IN_PROGRESS": "已有更新正在进行，请稍候",
+      "UPDATE_FAILED": "启动更新服务失败，请检查服务器上的 fugare-update.service",
+      "LOG_SOURCES_UNSUPPORTED": "该 Agent 版本不支持面板控制日志读取，请先升级 Agent",
+      "INTERNAL": "服务器内部错误",
+      "SQLITE_BUSY": "数据库繁忙，请稍后重试",
+      "METHOD_NOT_ALLOWED": "请求方法不允许"
+    }
+  }
+}

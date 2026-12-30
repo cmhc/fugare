@@ -1,0 +1,18 @@
+[Unit]
+Description=fugare-agent SSH/Nginx brute-force protection
+Documentation=https://github.com/fugare/fugare
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The agent needs root to manage the nftables table inet fugare and to read
+# /var/log/auth.log or /var/log/secure. A non-root deployment can instead grant
+# CAP_NET_ADMIN and read access to the configured log files.
+Type=simple
+User=root
+ExecStart=/usr/local/bin/fugare-agent run --config /etc/fugare/agent.json
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
